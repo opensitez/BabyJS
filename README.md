@@ -86,6 +86,21 @@ The CLI resolves local imports relative to the importing file. Inline and
 standard-input scripts resolve relative imports from the working directory.
 Use `babyjs --help` for tracing, coverage, profiling, and debugger options.
 
+## Engine source layout
+
+| When working on | Start in |
+| --- | --- |
+| Standalone CLI and filesystem module resolution | `src/cli/` |
+| Parsing and static syntax checks | `src/syntax.rs` and `src/syntax/` |
+| Evaluating the syntax tree | `src/vm.rs` for the evaluator, `src/runtime/vm_impl.rs` for its concrete JavaScript operations |
+| Persistent context and values | `src/runtime/mod.rs`, `realm.rs`, and `value.rs` |
+| Calls, scopes, property access, and generators | `src/runtime/execution/` |
+| Standard library and internationalization | `src/runtime/builtins/` and `src/runtime/intl/` |
+| Native function identity, reflection, and dispatch | `src/runtime/native.rs` and `src/runtime/native/` |
+| Promises, reactions, and queued jobs | `src/runtime/promise.rs` and `src/runtime/promise/` |
+| Module linking and host bindings | `src/module.rs`, `src/module/`, and `src/runtime/host/` |
+| Debugging, coverage, and profiling | `src/runtime/diagnostics/` |
+
 ## License
 
 Copyright (c) 2026 OpenSitez.com and Youness El Andaloussi. All rights reserved.
@@ -95,5 +110,5 @@ later](LICENSE-GPL) or a commercial license. See
 [OpenSitez](https://opensitez.com/) for commercial licensing details.
 
 The package also includes the Unicode notices for its bundled
-[locale data](src/context/number_format/render/UNICODE-LICENSE) and
+[locale data](src/runtime/intl/number_format/render/UNICODE-LICENSE) and
 [Unicode data](src/regex/emoji/LICENSE-UNICODE).
