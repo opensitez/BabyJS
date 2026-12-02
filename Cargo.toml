@@ -8,7 +8,7 @@ readme = "README.md"
 documentation = "https://docs.rs/baby-js"
 keywords = ["javascript", "ecmascript", "interpreter", "scripting", "embedded"]
 categories = ["compilers", "command-line-utilities"]
-include = ["LICENSE-GPL", "README.md", "INTEGRATION.md", "src/**", "examples/**", "tests/**", "tools/**", "!**/.DS_Store"]
+include = ["LICENSE-GPL", "README.md", "INTEGRATION.md", "src/**", "tests/**", "!**/.DS_Store"]
 
 [workspace]
 
