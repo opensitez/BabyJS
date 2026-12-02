@@ -11,18 +11,14 @@ loading. The final section follows the same APIs into Webcore's `wcdriver`.
 
 ## Embed BabyJS in Rust
 
-For a local checkout, add a path dependency to your application's
-`Cargo.toml`. This example places the application and BabyJS directories
-next to each other. Adjust the path for your layout.
+To use a published BabyJS release, add the [crates.io package](https://crates.io/crates/baby-js)
+to your application's `Cargo.toml`. The package is `baby-js` and the Rust
+import is `baby_js`.
 
 ```toml
 [dependencies]
-baby-js = { path = "../baby-js" }
+baby-js = "0.1.0"
 ```
-
-The Cargo package is `baby-js`, the Rust crate is `baby_js`, and the
-command-line executable is `babyjs`. Once version 0.1.0 is published, the
-registry dependency is `baby-js = "0.1.0"`.
 
 Put this in `src/main.rs` and run `cargo run` from your application. The
 script reads a Rust-supplied global and returns its result to Rust.
@@ -45,15 +41,35 @@ ECMAScript built-ins. Your application supplies its own APIs, resolves module
 sources, and chooses when to run queued jobs. Run `cargo doc --open --no-deps`
 from the BabyJS directory for the embedding guide and the public API offline.
 
+### Use a local checkout during development
+
+Keep the version dependency in `Cargo.toml`. To use the same override as
+Webcore, clone the BabyJS repository into `baby-js/` under your project root.
+Add this top-level key to your project's `.cargo/config.toml` (Cargo 1.94 or
+later). The include path is relative to that config file.
+
+```toml
+include = [{ path = "../baby-js/.cargo/local-source.toml", optional = true }]
+```
+
+The checkout supplies a `[patch.crates-io]` entry for BabyJS. When the
+checkout is absent, Cargo resolves the published version from crates.io.
+Run `cargo tree -i baby-js` to see the selected version and, for a local
+build, its path. When switching sources, let Cargo update `Cargo.lock`
+before running builds with `--locked`.
+
 ## Use the `babyjs` command
 
-Build and install the command from the package source directory.
+Install the CLI from crates.io and run an expression.
 
 ```sh
-cargo install --path . --locked
+cargo install baby-js --version 0.1.0 --locked
 babyjs -e 'const square = n => n * n; square(7)'
 # 49
 ```
+
+To install a development build, run `cargo install --path . --locked` from
+the BabyJS checkout.
 
 Run a script with `babyjs script.js`, or pass `-` to read from standard input.
 The command prints the final expression value for classic scripts when the
